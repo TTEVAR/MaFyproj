@@ -6,7 +6,7 @@ from streamlit_folium import st_folium
 
 import laskenta as lk
 
-BASE_URL = "https://raw.githubusercontent.com/TTEVAR/MaFYpro.git"
+BASE_URL = "https://raw.githubusercontent.com/TTEVAR/MaFYproj.git"
 ACC_URL = BASE_URL + "Linear_Acceleration.csv"
 GPS_URL = BASE_URL + "Location.csv"
 
