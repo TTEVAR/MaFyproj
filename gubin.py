@@ -6,7 +6,7 @@ from streamlit_folium import st_folium
 
 import laskenta as lk
 
-BASE_URL = "https://raw.githubusercontent.com/TTEVAR/MaFYproj.git"
+BASE_URL = "https://raw.githubusercontent.com/TTEVAR/MaFYproj/refs/heads/main/"
 ACC_URL = BASE_URL + "Linear_Acceleration.csv"
 GPS_URL = BASE_URL + "Location.csv"
 
@@ -34,11 +34,15 @@ a_y_suod = lk.suodata(a_y, fs)
 askelia_suodatus = lk.askeleet_suodatuksella(a_y_suod)
 
 taajuudet, teho = lk.tehospektri(a_y, dt)
-f_askel, askelia_fourier = lk.askeleet_fourierilla(taajuudet, teho, kesto)
+f_askel, askelia_fourier = lk.askeleet_fourierilla(a_y, dt)
 
 matka_m = lk.kokonaismatka(lat, lon)
-keskinopeus = float(np.mean(nopeus))
-askelpituus_cm = matka_m / askelia_suodatus * 100
+keskinopeus = float(np.nanmean(nopeus))
+if askelia_suodatus > 0:
+    askelpituus_cm = matka_m / askelia_suodatus * 100
+else:
+    askelpituus_cm = 0.0
+
 
 st.title("Päivän liikunta")
 st.write("Askelmäärä laskettuna suodatuksen avulla:", f"`{askelia_suodatus:.1f}`", "askelta")

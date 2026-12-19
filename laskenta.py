@@ -30,10 +30,43 @@ def tehospektri(signaali, dt):
     return taajuudet, teho
 
 
-def askeleet_fourierilla(taajuudet, teho, kesto, f_min=0.5, f_max=4.0):
-    alue = (taajuudet > f_min) & (taajuudet < f_max)
-    f_askel = taajuudet[alue][np.argmax(teho[alue])]
-    return f_askel, f_askel * kesto
+def askeleet_fourierilla(signaali, dt , ikkuna_s=10.0, f_min=0.5, f_max=4.0):
+    signaali = np.asarray(signaali)
+    n = int(round(ikkuna_s / dt))
+
+    if len(signaali) < n:
+        n = len(signaali)
+
+    if n < 2:
+        return 0.0, 0
+
+    kpl = len(signaali) // n
+    if kpl == 0:
+        return 0.0, 0
+
+    voimakkaimmat_taajuudet = []
+
+    for i in range(kpl):
+        pala = signaali[i * n:(i + 1) * n]
+        taajuudet, teho = tehospektri(pala, dt)
+        alue = (taajuudet >= f_min) & (taajuudet <= f_max)
+
+        if not np.any(alue):
+            continue
+
+        alue_taajuudet = taajuudet[alue]
+        alue_teho = teho[alue]
+        f = alue_taajuudet[np.argmax(alue_teho)]
+        voimakkaimmat_taajuudet.append(f)
+
+    if not voimakkaimmat_taajuudet:
+        return 0.0, 0
+
+    keskitaajuus = float(np.mean(voimakkaimmat_taajuudet))
+    kesto = len(signaali) * dt
+    askelia = int(round(keskitaajuus * kesto))
+
+    return keskitaajuus, askelia
 
 
 
