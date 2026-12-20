@@ -134,9 +134,10 @@ df_suod = pd.DataFrame({"Suodatettu a_y (m/s^2)": a_y_suod}, index=t_acc - t_acc
 st.line_chart(df_suod, x_label="Aika [s]", y_label="Suodatettu a_y (m/s^2)")
 
 st.header("Tehospektri")
-df_spektri = pd.DataFrame({"Teho": teho}, index=taajuudet)
+maski = taajuudet <= 8.0
+df_spektri = pd.DataFrame({"Teho": teho[maski]}, index=taajuudet[maski])
 st.line_chart(df_spektri, x_label="Taajuus [Hz]", y_label="Teho")
-st.caption(f"Voimakkain huippu: {f_askel:.2f} Hz (askeltaajuus)")
+
 
 st.header("Karttakuva")
 kartta = folium.Map(location=[float(np.mean(lat)), float(np.mean(lon))], zoom_start=15)
